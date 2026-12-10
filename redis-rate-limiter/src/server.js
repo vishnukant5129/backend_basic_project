@@ -1,18 +1,23 @@
-
-const express = require("express");
+import express from "express";
+import { createRateLimiter } from "./middleware/rateLimiter.js";
 
 const app = express();
 
-app.use(express.json());
-
 app.get("/", (req, res) => {
-  res.json({
-    message: "Rate Limiter Learning Project"
-  });
+    res.send("Rate Limiter Server Running");
 });
 
-const PORT = 3000;
+app.get(
+    "/api/test",
+    createRateLimiter({
+        capacity: 5,
+        refillRate: 1
+    }),
+    (req, res) => {
+        res.json({ message: "Request successful" });
+    }
+);
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
 });
